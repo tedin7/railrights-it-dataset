@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RailRights-IT — EU 2021/782 Dataset & Interactive Demo (Adaption Dataset Challenge)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 20px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    header h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    header p { margin: 0; color: #cbd5e1; max-width: 72ch; font-size: 0.98rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    nav.tabs button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    nav.tabs button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    section.panel { display: none; }
+    section.panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .kpi { border-left: 4px solid var(--primary); }
+    .kpi.ok { border-left-color: var(--ok); }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .kpi-val { font-size: 1.75rem; font-weight: 800; margin: 4px 0; }
+    .kpi-sub { font-size: 0.85rem; color: var(--muted); }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 12px 0 4px; color: var(--ink); }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .checks { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .checks label { margin: 0; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.bad { background: var(--bad-soft); color: var(--bad); }
+    .badge.info { background: var(--primary-soft); color: var(--primary); }
+    .verdict-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      margin-bottom: 14px;
+    }
+    .bar-row { margin: 10px 0; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .diff-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .diff-before { border-left: 4px solid var(--bad); }
+    .diff-after { border-left: 4px solid var(--ok); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.8rem; text-transform: uppercase; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 28px 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>RailRights-IT — Diritti Passeggeri Ferroviari UE 2021/782</h1>
+      <p>Open Italian instruction-tuning dataset improved with <strong>Adaption Adaptive Data</strong> + <strong>Invent a Dataset</strong> and verified with a deterministic EU Regulation (EU) 2021/782 statutory rules engine.</p>
+      <div class="pill-row">
+        <span class="pill">Italian (Underserved Legal Domain)</span>
+        <span class="pill">Reg. (EU) 2021/782 + ART 106/2018</span>
+        <span class="pill">CC-BY-4.0 Dataset · MIT Code</span>
+        <span class="pill">Adaption Dataset Challenge 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs">
+      <button class="active" data-tab="calc">1. Calcolatore Diritti UE 2021/782</button>
+      <button data-tab="eval">2. Benchmark Before vs After</button>
+      <button data-tab="diff">3. Confronto Dataset (Seed vs Adaption)</button>
+    </nav>
+
+    <!-- TAB 1: CALCULATOR -->
+    <section id="tab-calc" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-top:0">Scenario di Viaggio</h2>
+          <label for="op">Operatore</label>
+          <select id="op">
+            <option value="Trenitalia Frecce">Trenitalia Frecce (AV)</option>
+            <option value="Italo">Italo (NTV)</option>
+            <option value="Trenitalia Intercity">Trenitalia Intercity</option>
+            <option value="Trenitalia Regionale">Trenitalia Regionale</option>
+            <option value="Trenord">Trenord</option>
+          </select>
+
+          <label for="price">Prezzo biglietto (€)</label>
+          <input id="price" type="number" step="0.5" min="1" value="84.00" />
+
+          <label for="delay">Ritardo all'arrivo (minuti)</label>
+          <input id="delay" type="number" step="5" min="0" value="130" />
+
+          <label for="cause">Causa del ritardo</label>
+          <select id="cause">
+            <option value="technical_fault">Guasto tecnico / congestione linea</option>
+            <option value="railway_staff_strike">Sciopero del personale dell'impresa ferroviaria</option>
+            <option value="extreme_weather">Forza maggiore: meteo estremo / alluvione</option>
+            <option value="third_party_trespass">Forza maggiore: terzi non autorizzati sui binari</option>
+          </select>
+
+          <div class="checks">
+            <label><input id="abandoned" type="checkbox" /> Ho rinunciato al viaggio prima di partire (ritardo previsto ≥60 min)</label>
+            <label><input id="missed" type="checkbox" /> Ho perso una coincidenza</label>
+            <label><input id="through" type="checkbox" checked /> Biglietto cumulativo unico (through-ticket, Art. 12)</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0">Esito Normativo Deterministico</h2>
+          <div id="verdict" class="verdict-box"></div>
+          <div id="badges" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;"></div>
+          <div id="articles" style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;"></div>
+          <details>
+            <summary style="cursor:pointer; font-weight:600; color:var(--primary)">Bozza reclamo pronto (Art. 19 / ART ConciliaWeb)</summary>
+            <div id="claim-draft" class="diff-box" style="margin-top:10px;"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVALUATION -->
+    <section id="tab-eval" class="panel">
+      <div class="grid-4" id="eval-kpis"></div>
+      <div class="card" style="margin-bottom:18px;">
+        <h2 style="margin-top:0">Accuratezza per Categoria Legale (80 Scenari Held-Out)</h2>
+        <div id="cat-table-wrap">Caricamento risultati da <code>demo_data.json</code>...</div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">Audit Qualità Dataset (Before Seed vs After Adaption)</h2>
+        <div id="audit-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SIDE BY SIDE DIFF -->
+    <section id="tab-diff" class="panel">
+      <div class="card" style="margin-bottom:16px;">
+        <label for="cat-filter" style="margin-top:0">Filtra per categoria normativa</label>
+        <select id="cat-filter"></select>
+      </div>
+      <div id="diff-container"></div>
+    </section>
+  </main>
+
+  <footer>
+    RailRights-IT · Built for the Adaption Dataset Challenge 2026 · Public Law Only (Reg. EU 2021/782 &amp; ART Delibera 106/2018)
+  </footer>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('nav.tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Deterministic EU 2021/782 Engine (1:1 mirror of src/eu2021_782_engine.py)
+    function evaluateUI() {
+      const op = document.getElementById('op').value;
+      const price = Math.max(0, parseFloat(document.getElementById('price').value) || 0);
+      const delay = Math.max(0, parseInt(document.getElementById('delay').value, 10) || 0);
+      const cause = document.getElementById('cause').value;
+      const abandoned = document.getElementById('abandoned').checked;
+      const missed = document.getElementById('missed').checked;
+      const through = document.getElementById('through').checked;
+
+      const isFM = (cause === 'extreme_weather' || cause === 'third_party_trespass');
+      const isHS = (op === 'Trenitalia Frecce' || op === 'Italo');
+      let pct = 0, cash = 0, refund = 0, bonus = 0, assist = false, reroute = false;
+      let note = '';
+      const arts = [];
+
+      if (missed && !through && delay < 60) {
+        arts.push('Art. 12');
+        note = 'Biglietti separati su contratti distinti: senza through-ticket non scatta la tutela Art. 12 per la coincidenza persa.';
+      } else if (abandoned && delay >= 60) {
+        refund = price;
+        assist = true; reroute = true;
+        arts.push('Art. 18(1)(a)', 'Art. 20');
+        note = `Rinuncia al viaggio per ritardo >=60 min: rimborso integrale 100% (€${refund.toFixed(2)}), NON cumulabile con l'indennizzo Art. 19 per la stessa tratta.`;
+      } else if (delay < 30) {
+        arts.push('Art. 19(1)');
+        note = 'Sotto i 30 minuti di ritardo non spetta indennizzo minimo UE.';
+      } else if (delay < 60) {
+        arts.push('Art. 19(1)');
+        bonus = (isHS && !isFM) ? 25 : 0;
+        note = bonus > 0
+          ? `Nessun indennizzo obbligatorio UE in denaro (0%), ma ${op} prevede un bonus commerciale volontario del 25% (€${(price*0.25).toFixed(2)}).`
+          : 'Tra 30 e 59 minuti non esiste indennizzo obbligatorio UE (Art. 19(1)) ne bonus commerciale su questo servizio.';
+      } else if (isFM) {
+        assist = true; reroute = true;
+        arts.push('Art. 18', 'Art. 19(10)', 'Art. 20');
+        note = 'Forza maggiore (Art. 19(10)): esenta SOLO dall\'indennizzo in denaro (0%), MA l\'operatore resta obbligato a pasti, bevande, hotel fino a 3 notti (Art. 20) e rimborso/riprotezione (Art. 18).';
+      } else {
+        assist = true; reroute = true;
+        pct = delay >= 120 ? 50 : 25;
+        if (cause === 'railway_staff_strike') arts.push('Art. 19(10)');
+        arts.push(delay >= 120 ? 'Art. 19(1)(b)' : 'Art. 19(1)(a)', 'Art. 18', 'Art. 20');
+        const raw = +(price * pct / 100).toFixed(2);
+        if (raw < 4.0) {
+          cash = 0;
+          arts.push('Art. 19(8)');
+          note = `Indennizzo teorico ${pct}% (€${raw.toFixed(2)}), ma inferiore alla soglia minima legale di €4,00 (Art. 19(8)): importo dovuto €0,00. Restano dovuti Art. 18 e Art. 20.`;
+        } else {
+          cash = raw;
+          arts.push('Art. 19(5)', 'Art. 19(6)');
+          const strikePrefix = cause === 'railway_staff_strike'
+            ? 'Lo sciopero del personale ferroviario NON è forza maggiore (Art. 19(10)). '
+            : '';
+          note = `${strikePrefix}Spetta indennizzo minimo UE del ${pct}% pari a €${cash.toFixed(2)} in denaro/bonifico entro 1 mese su richiesta (il voucher non è obbligatorio).`;
+        }
+      }
+
+      document.getElementById('verdict').innerHTML = `<strong>${note}</strong>`;
+      const badges = [];
+      badges.push(`<span class="badge ${cash > 0 || refund > 0 ? 'ok' : 'warn'}">UE Cash: €${(cash || refund).toFixed(2)} (${refund > 0 ? 'Rimborso 100%' : pct + '%'})</span>`);
+      if (bonus > 0) badges.push(`<span class="badge info">Bonus commerciale: ${bonus}%</span>`);
+      badges.push(`<span class="badge ${assist ? 'ok' : 'bad'}">Assistenza Art. 20: ${assist ? 'SÌ (pasti/hotel)' : 'NO'}</span>`);
+      badges.push(`<span class="badge ${reroute ? 'ok' : 'bad'}">Rimborso/Riprotezione Art. 18: ${reroute ? 'SÌ' : 'NO'}</span>`);
+      document.getElementById('badges').innerHTML = badges.join('');
+      document.getElementById('articles').innerHTML = `<strong>Articoli applicabili:</strong> ${arts.join(', ')} · Reg. (UE) 2021/782 + ART Delibera 106/2018`;
+      document.getElementById('claim-draft').textContent =
+        `Oggetto: Richiesta ${refund > 0 ? 'rimborso integrale Art. 18(1)(a)' : 'indennizzo da ritardo Art. 19'} Reg. (UE) 2021/782 — ${op}\n\n` +
+        `Spett.le ${op},\nin relazione al viaggio con biglietto da €${price.toFixed(2)} che ha subito ${delay} minuti di ritardo, ` +
+        `chiedo ai sensi del Regolamento (UE) 2021/782 (${arts.join(', ')}) ` +
+        `${refund > 0 ? `il rimborso integrale di €${refund.toFixed(2)}` : `il pagamento in denaro/bonifico (Art. 19(6)) dell'indennizzo di €${cash.toFixed(2)} (${pct}%)`} entro 1 mese (Art. 19(5)).\n` +
+        `In assenza di riscontro soddisfacente entro 30 giorni, mi riservo di attivare gratuitamente la procedura ART ConciliaWeb (Delibera ART 106/2018).`;
+    }
+
+    ['op','price','delay','cause','abandoned','missed','through'].forEach(id => {
+      document.getElementById(id).addEventListener('change', evaluateUI);
+      document.getElementById(id).addEventListener('input', evaluateUI);
+    });
+    evaluateUI();
+
+    // Load demo_data.json for Tabs 2 & 3
+    fetch('./demo_data.json')
+      .then(r => r.json())
+      .then(data => {
+        const ev = data.eval_summary || {};
+        const zs = ev.zero_shot?.overall || {};
+        const bf = ev.before_seed_rag?.overall || {};
+        const af = ev.after_improved_rag?.overall || {};
+        const pct = v => v == null ? '—' : (v * 100).toFixed(1) + '%';
+
+        document.getElementById('eval-kpis').innerHTML = `
+          <div class="card kpi"><div class="kpi-label">Zero-Shot Base</div><div class="kpi-val">${pct(zs.all_pass)}</div><div class="kpi-sub">Strict 5/5 Exact Match (${data.model || ''})</div></div>
+          <div class="card kpi"><div class="kpi-label">Before (Seed RAG)</div><div class="kpi-val">${pct(bf.all_pass)}</div><div class="kpi-sub">120 naive FAQ seed rows</div></div>
+          <div class="card kpi ok"><div class="kpi-label">After (Adaption RAG)</div><div class="kpi-val">${pct(af.all_pass)}</div><div class="kpi-sub">${data.improved_count || ''} Adaption-improved rows</div></div>
+          <div class="card kpi ok"><div class="kpi-label">Net Improvement</div><div class="kpi-val">+${(( (af.all_pass||0) - (bf.all_pass||0) )*100).toFixed(1)} pp</div><div class="kpi-sub">Before → After strict accuracy lift</div></div>
+        `;
+
+        // Per-category table
+        const cats = Object.keys(ev.after_improved_rag?.by_category || {});
+        let html = '<table><thead><tr><th>Categoria Legale</th><th>Zero-Shot</th><th>Before (Seed)</th><th>After (Adaption)</th><th>Delta</th></tr></thead><tbody>';
+        cats.forEach(c => {
+          const z = ev.zero_shot.by_category[c].all_pass;
+          const b = ev.before_seed_rag.by_category[c].all_pass;
+          const a = ev.after_improved_rag.by_category[c].all_pass;
+          const d = ((a - b) * 100).toFixed(0);
+          html += `<tr><td><strong>${c}</strong></td><td>${pct(z)}</td><td>${pct(b)}</td><td><span class="badge ${a>=0.8?'ok':'warn'}">${pct(a)}</span></td><td>${d>=0?'+':''}${d} pp</td></tr>`;
+        });
+        html += '</tbody></table>';
+        document.getElementById('cat-table-wrap').innerHTML = html;
+
+        // Audit table
+        const au = data.dataset_audit || {};
+        const s = au.before_seed || {}, m = au.after_combined_improved || {};
+        document.getElementById('audit-table-wrap').innerHTML = `
+          <table><thead><tr><th>Metrica Dataset</th><th>Before (Seed)</th><th>After (Adaption)</th></tr></thead><tbody>
+            <tr><td>Numero righe</td><td>${s.count ?? '—'}</td><td>${m.count ?? '—'}</td></tr>
+            <tr><td>Citazione articoli Reg. UE 2021/782</td><td>${pct(s.article_citation_rate)}</td><td><strong>${pct(m.article_citation_rate)}</strong></td></tr>
+            <tr><td>Guida ART ConciliaWeb (Delibera 106/2018)</td><td>${pct(s.conciliaweb_guidance_rate)}</td><td><strong>${pct(m.conciliaweb_guidance_rate)}</strong></td></tr>
+            <tr><td>Diritto denaro vs voucher (Art. 19(6))</td><td>${pct(s.cash_vs_voucher_rate)}</td><td><strong>${pct(m.cash_vs_voucher_rate)}</strong></td></tr>
+            <tr><td>Conformità normativa su 120 casi accoppiati</td><td>${pct(s.paired_legal_compliance_rate)}</td><td><strong>${pct(m.paired_legal_compliance_rate)}</strong></td></tr>
+            <tr><td>Mediana parole per risposta</td><td>${s.median_completion_words ?? '—'}</td><td>${m.median_completion_words ?? '—'}</td></tr>
+            <tr><td>PII / Email leaks</td><td>${s.pii_leak_count ?? 0}</td><td>${m.pii_leak_count ?? 0}</td></tr>
+          </tbody></table>`;
+
+        // Diff viewer
+        const pairs = data.side_by_side || [];
+        const sel = document.getElementById('cat-filter');
+        const uniqCats = ['all', ...new Set(pairs.map(p => p.category))];
+        sel.innerHTML = uniqCats.map(c => `<option value="${c}">${c}</option>`).join('');
+        function renderDiffs() {
+          const val = sel.value;
+          const filtered = val === 'all' ? pairs : pairs.filter(p => p.category === val);
+          document.getElementById('diff-container').innerHTML = filtered.map(p => `
+            <div class="card" style="margin-bottom:16px;">
+              <div style="margin-bottom:8px;"><span class="badge info">${p.category}</span></div>
+              <div style="font-weight:600; margin-bottom:12px;">${p.prompt}</div>
+              <div class="grid-2">
+                <div>
+                  <div style="font-size:0.82rem; font-weight:700; color:var(--bad); margin-bottom:4px;">BEFORE — Seed Dataset</div>
+                  <div class="diff-box diff-before">${p.before}</div>
+                </div>
+                <div>
+                  <div style="font-size:0.82rem; font-weight:700; color:var(--ok); margin-bottom:4px;">AFTER — Adaption Adaptive Data</div>
+                  <div class="diff-box diff-after">${p.after}</div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+        sel.addEventListener('change', renderDiffs);
+        renderDiffs();
+      })
+      .catch(() => {
+        document.getElementById('cat-table-wrap').textContent = 'Esegui src/build_demo_data.py per generare demo/demo_data.json.';
+      });
+  </script>
+</body>
+</html>

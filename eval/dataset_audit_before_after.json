@@ -1,0 +1,77 @@
+{
+  "before_seed": {
+    "count": 120,
+    "article_citation_rate": 0.0,
+    "conciliaweb_guidance_rate": 0.0,
+    "cash_vs_voucher_rate": 0.0,
+    "payment_deadline_rate": 0.0,
+    "median_completion_words": 25,
+    "pii_leak_count": 0,
+    "paired_legal_compliance_rate": 0.0,
+    "paired_legal_compliance_passed": 0,
+    "paired_legal_compliance_total": 120,
+    "by_category_compliance": {
+      "delay_120_plus_cash": 0.0,
+      "delay_30_59_commercial": 0.0,
+      "delay_60_119_cash": 0.0,
+      "force_majeure_vs_assistance": 0.0,
+      "min_threshold_4eur": 0.0,
+      "missed_connection_tickets": 0.0,
+      "railway_staff_strike": 0.0,
+      "refund_vs_compensation": 0.0
+    }
+  },
+  "after_adaption_adapted": {
+    "count": 120,
+    "article_citation_rate": 1.0,
+    "conciliaweb_guidance_rate": 1.0,
+    "cash_vs_voucher_rate": 0.9917,
+    "payment_deadline_rate": 0.9583,
+    "median_completion_words": 404,
+    "pii_leak_count": 0,
+    "paired_legal_compliance_rate": 0.975,
+    "paired_legal_compliance_passed": 117,
+    "paired_legal_compliance_total": 120,
+    "by_category_compliance": {
+      "delay_120_plus_cash": 1.0,
+      "delay_30_59_commercial": 1.0,
+      "delay_60_119_cash": 1.0,
+      "force_majeure_vs_assistance": 1.0,
+      "min_threshold_4eur": 1.0,
+      "missed_connection_tickets": 1.0,
+      "railway_staff_strike": 0.9333,
+      "refund_vs_compensation": 0.8667
+    }
+  },
+  "after_adaption_invented": {
+    "count": 150,
+    "article_citation_rate": 0.76,
+    "conciliaweb_guidance_rate": 0.8267,
+    "cash_vs_voucher_rate": 0.6533,
+    "payment_deadline_rate": 0.78,
+    "median_completion_words": 476,
+    "pii_leak_count": 7
+  },
+  "after_combined_improved": {
+    "count": 263,
+    "article_citation_rate": 0.8669,
+    "conciliaweb_guidance_rate": 0.9049,
+    "cash_vs_voucher_rate": 0.8137,
+    "payment_deadline_rate": 0.8593,
+    "median_completion_words": 439,
+    "pii_leak_count": 0,
+    "paired_legal_compliance_rate": 0.975,
+    "paired_legal_compliance_passed": 117,
+    "paired_legal_compliance_total": 120,
+    "by_category_compliance": {
+      "delay_120_plus_cash": 1.0,
+      "delay_30_59_commercial": 1.0,
+      "delay_60_119_cash": 1.0,
+      "force_majeure_vs_assistance": 1.0,
+      "min_threshold_4eur": 1.0,
+      "missed_connection_tickets": 1.0,
+      "railway_staff_strike": 0.9333,
+      "refund_vs_compensation": 0.8667
+    }
+  }
+}

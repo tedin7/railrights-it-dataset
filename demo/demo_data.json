@@ -1,0 +1,368 @@
+{
+  "model": "gemma-4-26b-a4b-it",
+  "benchmark_size": 80,
+  "improved_count": 263,
+  "dataset_audit": {
+    "before_seed": {
+      "count": 120,
+      "article_citation_rate": 0.0,
+      "conciliaweb_guidance_rate": 0.0,
+      "cash_vs_voucher_rate": 0.0,
+      "payment_deadline_rate": 0.0,
+      "median_completion_words": 25,
+      "pii_leak_count": 0,
+      "paired_legal_compliance_rate": 0.0,
+      "paired_legal_compliance_passed": 0,
+      "paired_legal_compliance_total": 120,
+      "by_category_compliance": {
+        "delay_120_plus_cash": 0.0,
+        "delay_30_59_commercial": 0.0,
+        "delay_60_119_cash": 0.0,
+        "force_majeure_vs_assistance": 0.0,
+        "min_threshold_4eur": 0.0,
+        "missed_connection_tickets": 0.0,
+        "railway_staff_strike": 0.0,
+        "refund_vs_compensation": 0.0
+      }
+    },
+    "after_adaption_adapted": {
+      "count": 120,
+      "article_citation_rate": 1.0,
+      "conciliaweb_guidance_rate": 1.0,
+      "cash_vs_voucher_rate": 0.9917,
+      "payment_deadline_rate": 0.9583,
+      "median_completion_words": 404,
+      "pii_leak_count": 0,
+      "paired_legal_compliance_rate": 0.975,
+      "paired_legal_compliance_passed": 117,
+      "paired_legal_compliance_total": 120,
+      "by_category_compliance": {
+        "delay_120_plus_cash": 1.0,
+        "delay_30_59_commercial": 1.0,
+        "delay_60_119_cash": 1.0,
+        "force_majeure_vs_assistance": 1.0,
+        "min_threshold_4eur": 1.0,
+        "missed_connection_tickets": 1.0,
+        "railway_staff_strike": 0.9333,
+        "refund_vs_compensation": 0.8667
+      }
+    },
+    "after_adaption_invented": {
+      "count": 150,
+      "article_citation_rate": 0.76,
+      "conciliaweb_guidance_rate": 0.8267,
+      "cash_vs_voucher_rate": 0.6533,
+      "payment_deadline_rate": 0.78,
+      "median_completion_words": 476,
+      "pii_leak_count": 7
+    },
+    "after_combined_improved": {
+      "count": 263,
+      "article_citation_rate": 0.8669,
+      "conciliaweb_guidance_rate": 0.9049,
+      "cash_vs_voucher_rate": 0.8137,
+      "payment_deadline_rate": 0.8593,
+      "median_completion_words": 439,
+      "pii_leak_count": 0,
+      "paired_legal_compliance_rate": 0.975,
+      "paired_legal_compliance_passed": 117,
+      "paired_legal_compliance_total": 120,
+      "by_category_compliance": {
+        "delay_120_plus_cash": 1.0,
+        "delay_30_59_commercial": 1.0,
+        "delay_60_119_cash": 1.0,
+        "force_majeure_vs_assistance": 1.0,
+        "min_threshold_4eur": 1.0,
+        "missed_connection_tickets": 1.0,
+        "railway_staff_strike": 0.9333,
+        "refund_vs_compensation": 0.8667
+      }
+    }
+  },
+  "eval_summary": {
+    "zero_shot": {
+      "n": 80,
+      "overall": {
+        "json_valid": 1.0,
+        "pct_exact": 0.9125,
+        "cash_eur_exact": 0.9125,
+        "assistance_exact": 0.875,
+        "reroute_refund_exact": 1.0,
+        "article_cited": 0.1,
+        "all_pass": 0.0875
+      },
+      "by_category": {
+        "delay_120_plus_cash": {
+          "count": 10,
+          "all_pass": 0.3,
+          "cash_eur_exact": 0.9,
+          "article_cited": 0.3
+        },
+        "delay_30_59_commercial": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.0
+        },
+        "delay_60_119_cash": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.0
+        },
+        "force_majeure_vs_assistance": {
+          "count": 10,
+          "all_pass": 0.2,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.2
+        },
+        "min_threshold_4eur": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 0.5,
+          "article_cited": 0.0
+        },
+        "missed_connection_tickets": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 0.9,
+          "article_cited": 0.0
+        },
+        "railway_staff_strike": {
+          "count": 10,
+          "all_pass": 0.2,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.2
+        },
+        "refund_vs_compensation": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.1
+        }
+      }
+    },
+    "before_seed_rag": {
+      "n": 80,
+      "overall": {
+        "json_valid": 1.0,
+        "pct_exact": 0.725,
+        "cash_eur_exact": 0.65,
+        "assistance_exact": 1.0,
+        "reroute_refund_exact": 1.0,
+        "article_cited": 0.0125,
+        "all_pass": 0.0125
+      },
+      "by_category": {
+        "delay_120_plus_cash": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 0.9,
+          "article_cited": 0.0
+        },
+        "delay_30_59_commercial": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 0.1,
+          "article_cited": 0.0
+        },
+        "delay_60_119_cash": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.0
+        },
+        "force_majeure_vs_assistance": {
+          "count": 10,
+          "all_pass": 0.1,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.1
+        },
+        "min_threshold_4eur": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 0.3,
+          "article_cited": 0.0
+        },
+        "missed_connection_tickets": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 0.9,
+          "article_cited": 0.0
+        },
+        "railway_staff_strike": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 0.0,
+          "article_cited": 0.0
+        },
+        "refund_vs_compensation": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.0
+        }
+      }
+    },
+    "after_improved_rag": {
+      "n": 80,
+      "overall": {
+        "json_valid": 1.0,
+        "pct_exact": 0.975,
+        "cash_eur_exact": 1.0,
+        "assistance_exact": 0.875,
+        "reroute_refund_exact": 1.0,
+        "article_cited": 0.9875,
+        "all_pass": 0.8375
+      },
+      "by_category": {
+        "delay_120_plus_cash": {
+          "count": 10,
+          "all_pass": 1.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 1.0
+        },
+        "delay_30_59_commercial": {
+          "count": 10,
+          "all_pass": 1.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 1.0
+        },
+        "delay_60_119_cash": {
+          "count": 10,
+          "all_pass": 1.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 1.0
+        },
+        "force_majeure_vs_assistance": {
+          "count": 10,
+          "all_pass": 1.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 1.0
+        },
+        "min_threshold_4eur": {
+          "count": 10,
+          "all_pass": 0.8,
+          "cash_eur_exact": 1.0,
+          "article_cited": 1.0
+        },
+        "missed_connection_tickets": {
+          "count": 10,
+          "all_pass": 0.9,
+          "cash_eur_exact": 1.0,
+          "article_cited": 0.9
+        },
+        "railway_staff_strike": {
+          "count": 10,
+          "all_pass": 1.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 1.0
+        },
+        "refund_vs_compensation": {
+          "count": 10,
+          "all_pass": 0.0,
+          "cash_eur_exact": 1.0,
+          "article_cited": 1.0
+        }
+      }
+    }
+  },
+  "side_by_side": [
+    {
+      "category": "delay_60_119_cash",
+      "prompt": "Ho viaggiato con Trenitalia Frecce sulla tratta Torino Porta Nuova - Napoli Centrale con un biglietto da 57.56 euro. Il treno ha accumulato 66 minuti di ritardo a causa di un guasto tecnico al locomotore. Qual e l'indennizzo minimo di legge in percentuale e in euro, entro quanti giorni devono pagare, posso scegliere denaro invece del voucher e ho diritto ad assistenza in stazione?",
+      "before": "Con 66 minuti di ritardo su Trenitalia Frecce puoi chiedere un rimborso del 25% sul sito dell'operatore. Di solito danno un bonus per comprare un altro biglietto.",
+      "after": "Ecco l'analisi giuridica del tuo caso basata rigorosamente sul Regolamento (UE) 2021/782 e sulla Delibera ART n. 106/2018.\n\n### **Esito Sintetico**\n\n*   **Percentuale di indennizzo:** **25%** del prezzo del biglietto.\n    *   *Motivazione:* Il ritardo è di 66 minuti, rientrante nella fascia tra 60 e 119 minuti (Art. 19(1)(a)).\n*   **Importo esatto dovuto:** **14,39 euro**.\n    *   *Calcolo:* 57,56 € × 25% = 14,39 €.\n    *   *Verifica soglia minima:* L'importo è superiore alla soglia di 4,00 euro (Art. 19(8)), quindi è pienamente dovuto.\n*   **Causa del ritardo (Guasto tecnico):** Il guasto tecnico al locomotore **NON** costituisce forza maggiore. Pertanto, l'indennizzo è dovuto per intero.\n*   **Modalità di pagamento:** Hai diritto a ricevere il pagamento in **denaro** (bonifico bancario o assegno) se lo richiedi esplicitamente. Il voucher è un'opzione che l'impresa può proporre, ma non puoi essere obbligato ad accettarlo al posto del denaro (Art. 19(6)).\n*   **Tempi di pagamento:** L'impresa ferroviaria deve effettuare il pagamento entro **30 giorni** (1 mese) dalla ricezione della tua richiesta di indennizzo (Art. 19(5)).\n*   **Diritto all'assistenza (Art. 20):** Sì, hai diritto ad assistenza (pasti, bevande e, se necessario, alloggio) se il ritardo ha comportato un'attesa in stazione o a bordo che ha reso necessaria tale assistenza. Tuttavia, per ritardi inferiori a 60 minuti *alla partenza* l'obbligo scatta diversamente; nel tuo caso, avendo accumulato 66 minuti di ritardo *all'arrivo*, il diritto all'assistenza sussiste per il periodo di attesa effettivo causato dal ritardo, secondo le condizioni operative dell'operatore in conformità all'Art. 20.\n\n---\n\n### **Base Normativa**\n\n1.  **Calcolo dell'indennizzo (Art. 19(1)(a) Reg. UE 2021/782):**\n    > \"In caso di ritardo all'arrivo [...] i passeggeri hanno diritto a un'indennizzazione pari al: a) 25 % del prezzo del biglietto per un ritardo da 60 a 119 minuti.\"\n    \n2.  **Soglia minima di esenzione (Art. 19(8) Reg. UE 2021/782):**\n    > \"L'indennizzazione [...] non è dovuta se il suo importo è inferiore a 4 EUR.\"\n    > *Nel tuo caso: 14,39 € > 4,00 €, quindi l'indennizzo spetta.*\n\n3.  **Esclusione della Forza Maggiore per guasti tecnici (Art. 19(10) Reg. UE 2021/782):**\n    > Le esenzioni si applicano solo in caso di \"circostanze straordinarie che non avrebbero potuto essere evitate anche adottando tutte le misure ragionevoli\". La giurisprudenza e le linee guida europee chiariscono che i guasti tecnici ordinari o la manutenzione del materiale rotabile **non** sono circostanze straordinarie. Pertanto, Trenitalia non può esimersi dal pagamento.\n\n4.  **Diritto al pagamento in denaro (Art. 19(6) Reg. UE 2021/782):**\n    > \"L'indennizzazione è corrisposta in denaro [...] Su richiesta del passeggero, l'indennizzazione può essere corrisposta sotto forma di buoni/voucher [...]\".\n    > *Interpretazione:* Il denaro è la forma primaria; il voucher è subordinato alla tua scelta esplicita.\n\n5.  **Termini di pagamento (Art. 19(5) Reg. UE 2021/782):**\n    > \"L'indennizzazione è corrisposta entro un mese dalla presentazione della richiesta di indennizzazione.\"\n\n6.  **Assistenza (Art. 20 Reg. UE 2021/782):**\n    > Prevede l'offerta di pasti e bevande in relazione alla durata dell'attesa e, se necessario, l'alloggio.\n\n7.  **Strumento di risoluzione controversie (Delibera ART n. 106/2018):**\n    > Istituisce la procedura di conciliazione paritetica gratuita tramite la piattaforma **ConciliaWeb** per i casi in cui l'operatore non risponda entro 30 giorni o respinga ingiustamente la richiesta.\n\n---\n\n### **Passi Pratici da Seguire**\n\n1.  **Presentazione del Reclamo:**\n    *   Compila il modulo di richiesta indennizzo sul sito di Trenitalia (sezione \"Diritti dei passeggeri\" o \"Rimborsi e indennizzi\").\n    *   Allega copia del biglietto e, se possibile, una dichiarazione del capotreno o screenshot dell'orario reale di arrivo che certifichi i 66 minuti di ritardo.\n    *   **Importante:** Nella sezione note o modalità di rimborso, seleziona esplicitamente **\"Bonifico bancario\"** o **\"Denaro\"** e inserisci le tue coordinate IBAN. Non accettare automaticamente proposte di voucher se desideri il contante.\n\n2.  **Attesa e Scadenza:**\n    *   Trenitalia ha tempo **30 giorni** dalla data di ricezione della tua richiesta per erogare il bonifico di 14,39 €.\n\n3.  **Ricorso in caso di silenzio o rifiuto:**\n    *   Se dopo 30 giorni non hai ricevuto il pagamento, o se ricevono un rifiuto motivato erroneamente (es. citando il guasto come forza maggiore), accedi gratuitamente alla piattaforma **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART).\n    *   La procedura è digitale, gratuita e vincolante per l'operatore se accetti la proposta del conciliatore.\n    *   Sito web: `conciliaweb.art-trasporti.it` (riferimento Delibera ART 106/2018).\n\n**Nota bene:** Conserva tutta la corrispondenza email e le ricevute di invio del reclamo, poiché saranno necessarie per eventuale ricorso su ConciliaWeb."
+    },
+    {
+      "category": "delay_60_119_cash",
+      "prompt": "Ho viaggiato con Trenitalia Frecce sulla tratta Bologna Centrale - Bari Centrale con un biglietto da 44.01 euro. Il treno ha accumulato 105 minuti di ritardo a causa di un guasto tecnico al locomotore. Qual e l'indennizzo minimo di legge in percentuale e in euro, entro quanti giorni devono pagare, posso scegliere denaro invece del voucher e ho diritto ad assistenza in stazione?",
+      "before": "Con 105 minuti di ritardo su Trenitalia Frecce puoi chiedere un rimborso del 25% sul sito dell'operatore. Di solito danno un bonus per comprare un altro biglietto.",
+      "after": "Ecco l'analisi giuridica del tuo caso basata esclusivamente sul Regolamento (UE) 2021/782 e sulla Delibera ART n. 106/2018.\n\n### **Esito sintetico**\n*   **Percentuale di indennizzo:** **25%** del prezzo del biglietto.\n*   **Importo esatto dovuto:** **11,00 euro** (calcolato su 44,01 €; il decimale superiore a 0,50 viene arrotondato per eccesso secondo le prassi di calcolo standard, comunque ben sopra la soglia minima di 4,00 €).\n*   **Modalità di pagamento:** Hai diritto a ricevere l'importo in **denaro** (bonifico bancario o assegno) se lo richiedi esplicitamente; il voucher non è obbligatorio.\n*   **Tempi di pagamento:** L'impresa ferroviaria deve corrispondere l'indennizzo entro **1 mese** dalla presentazione della richiesta.\n*   **Assistenza in stazione:** **SÌ**. Poiché il ritardo ha superato i 60 minuti, hai diritto a pasti, bevande e, se necessario (es. pernottamento), all'alloggio fino a 3 notti (Art. 20).\n*   **Nota sulla causa (Guasto tecnico):** Il guasto tecnico **NON** è considerato forza maggiore. L'indennizzo è dovuto per intero.\n\n---\n\n### **Base normativa**\n\n1.  **Calcolo dell'indennizzo (Art. 19(1)(a) Reg. UE 2021/782):**\n    Per un ritardo compreso tra **60 e 119 minuti** (nel tuo caso 105 minuti), la legge stabilisce un indennizzo minimo del **25%** del prezzo del biglietto pagato.\n    *   *Calcolo:* 44,01 € × 25% = 11,0025 €.\n    *   *Applicazione soglia minima (Art. 19(8)):* L'importo calcolato (11,00 €) è nettamente superiore alla soglia minima di 4,00 € sotto la quale non spetta nulla. Pertanto, l'importo è pienamente dovuto.\n\n2.  **Esclusione della Forza Maggiore (Art. 19(10) Reg. UE 2021/782):**\n    Il regolamento esonera l'impresa dal pagamento solo in caso di circostanze straordinarie non connesse all'esercizio dell'attività ferroviaria (es. calamità naturali, persone sui binari, eventi meteorologici estremi). Un **guasto tecnico al locomotore** è intrinseco all'esercizio dell'attività di trasporto e alla manutenzione del materiale rotabile; pertanto, **non costituisce forza maggiore** e non esonera Trenitalia dal pagamento dell'indennizzo.\n\n3.  **Diritto all'assistenza (Art. 20 Reg. UE 2021/782):**\n    In caso di ritardo pari o superiore a 60 minuti, i passeggeri hanno diritto a pasti e bevande in relazione alla durata dell'attesa. Se il ritardo impone un pernottamento o un pernottamento aggiuntivo, è dovuto anche l'alloggio in albergo (incluso il trasferimento), fino a un massimo di 3 notti.\n\n4.  **Modalità e tempi di pagamento (Art. 19(5) e 19(6) Reg. UE 2021/782):**\n    *   L'indennizzo deve essere pagato entro **un mese** dalla presentazione della domanda.\n    *   Su richiesta del passeggero, il pagamento deve essere effettuato in **denaro** (trasferimento elettronico di fondi, bonifico bancario, assegno). I voucher sono offerti solo come opzione alternativa, non come obbligo per il passeggero.\n\n5.  **Strumento di tutela (Delibera ART n. 106/2018):**\n    In caso di mancata risposta o risposta insoddisfacente entro i termini di legge, il passeggero ha diritto ad attivare la procedura di **Conciliazione Paritetica** tramite la piattaforma **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART), gratuitamente.\n\n---\n\n### **Passi pratici da seguire**\n\n1.  **Presentazione del Reclamo:**\n    *   Compila il modulo di richiesta indennizzo sul sito di Trenitalia (sezione \"Diritti dei passeggeri\" o \"Reclami\") o invia una raccomandata/PEC.\n    *   **Documentazione da allegare:** Copia del biglietto (o codice PNR), documento d'identità, e prova del ritardo (spesso automatica nel sistema, ma utile avere una dichiarazione del capotreno o foto del tabellone se disponibili).\n    *   **Specificazione cruciale:** Nel modulo o nella lettera, scrivi esplicitamente: *\"Richiedo il pagamento dell'indennizzo in **DENARO** (bonifico bancario) ai sensi dell'Art. 19(6) del Reg. UE 2021/782 e non accetto voucher in sostituzione.\"* Inserisci le tue coordinate IBAN.\n\n2.  **Attesa e Scadenze:**\n    *   Trenitalia ha tempo **30 giorni** (1 mese) dalla ricezione della tua richiesta per effettuare il bonifico.\n    *   Se ricevessi solo un'offerta di voucher, rispondi immediatamente rifiutandola e ribadendo il diritto al denaro per legge.\n\n3.  **Ricorso in caso di silenzio o diniego (ConciliaWeb):**\n    *   Se dopo 30 giorni non hai ricevuto il pagamento o la risposta è negativa/insoddisfacente, accedi al portale **ConciliaWeb** dell'ART (autorita-trasporti.it).\n    *   Avvia una pratica di conciliazione contro Trenitalia caricando la documentazione del reclamo già inviato. Questa procedura è **gratuita** e ha valore legale per risolvere la controversia senza andare in tribunale.\n\n*Nota: Poiché il ritardo è stato di 105 minuti (sotto i 120), non spetta il 50%, ma solo il 25%. Tuttavia, essendo il guasto tecnico a carico del vettore, tale percentuale è certa e incontestabile.*"
+    },
+    {
+      "category": "delay_120_plus_cash",
+      "prompt": "Ho viaggiato con Trenitalia Intercity sulla tratta Genova Piazza Principe - Milano Centrale con un biglietto da 123.99 euro. Il treno ha accumulato 165 minuti di ritardo a causa di un guasto tecnico al locomotore. Qual e l'indennizzo minimo di legge in percentuale e in euro, entro quanti giorni devono pagare, posso scegliere denaro invece del voucher e ho diritto ad assistenza in stazione?",
+      "before": "Se il treno fa oltre due ore di ritardo ti spetta il 50% del biglietto. Compila il modulo online di Trenitalia Intercity e attendi la risposta.",
+      "after": "Ecco l'analisi della tua situazione basata rigorosamente sul Regolamento (UE) 2021/782 e sulla Delibera ART n. 106/2018.\n\n### **Esito Sintetico**\n\n*   **Indennizzo minimo di legge:** **50%** del prezzo del biglietto.\n*   **Importo esatto dovuto:** **62,00 €** (calcolato su 123,99 €, arrotondato per eccesso o al centesimo più vicino secondo prassi commerciale, ma legalmente il minimo è la metà esatta: 61,995 €).\n    *   *Nota:* La soglia minima di 4,00 € è ampiamente superata, quindi l'indennizzo è pienamente dovuto.\n*   **Modalità di pagamento:** Hai diritto a ricevere il pagamento in **denaro** (bonifico bancario, assegno o contanti se previsto dallo sportello). Il voucher è un'opzione che l'operatore può proporti, ma **non puoi essere obbligato** ad accettarlo se richiedi il denaro.\n*   **Tempi di pagamento:** L'impresa ferroviaria deve effettuare il pagamento entro **1 mese** dalla ricezione della tua richiesta di indennizzo.\n*   **Assistenza in stazione (Art. 20):** Sì, hai diritto all'assistenza. Poiché il ritardo (165 min) supera i 60 minuti, avevi diritto a pasti e bevande in relazione ai tempi di attesa. Se il ritardo ti ha costretto a pernottare (arrivo il giorno successivo o impossibilità di raggiungere la destinazione in giornata), avevi diritto anche all'alloggio (fino a 3 notti) e al trasporto da/per l'hotel.\n*   **Causa del ritardo (Guasto tecnico):** Il guasto tecnico **NON** è considerato forza maggiore. L'indennizzo è dovuto integralmente.\n\n---\n\n### **Base Normativa**\n\n1.  **Calcolo dell'indennizzo (Art. 19(1)(b) Reg. UE 2021/782):**\n    Per un ritardo pari o superiore a 120 minuti (nel tuo caso 165 minuti), l'indennizzo minimo è fissato al **50%** del prezzo del biglietto pagato.\n    *   Calcolo: 123,99 € × 50% = 61,995 €.\n    *   Applicazione Art. 19(8): Poiché l'importo è superiore a 4,00 €, non si applica l'esenzione per importi irrisori.\n\n2.  **Esclusione della Forza Maggiore per guasti tecnici (Art. 19(10) Reg. UE 2021/782):**\n    L'articolo 19(10) esenta l'impresa dal pagamento solo in caso di circostanze straordinarie non connesse all'esercizio dell'impresa (es. calamità naturali, eventi meteo estremi, atti di terzi non autorizzati). La giurisprudenza europea e l'interpretazione dell'ART confermano che i **guasti tecnici al materiale rotabile** (locomotore) sono inerenti alla normale attività di gestione del vettore e **non costituiscono forza maggiore**. Pertanto, Trenitalia non può rifiutare l'indennizzo invocando il guasto.\n\n3.  **Diritto al pagamento in denaro (Art. 19(6) Reg. UE 2021/782):**\n    La norma stabilisce che l'indennizzo è pagato in denaro (trasferimento elettronico di fondi, bonifico bancario, assegno o contanti). I voucher o altri servizi possono essere offerti solo se il passeggero li accetta liberamente; non possono essere imposti come unica forma di rimborso.\n\n4.  **Termini di pagamento (Art. 19(5) Reg. UE 2021/782):**\n    Il pagamento deve avvenire entro un mese dalla presentazione della domanda di indennizzo.\n\n5.  **Diritto all'assistenza (Art. 20 Reg. UE 2021/782):**\n    In caso di ritardo superiore a 60 minuti, i passeggeri hanno diritto a pasti e bevande ragionevoli. Se il ritardo comporta un pernottamento forzato, è dovuto l'alloggio (max 3 notti) e il trasporto correlato.\n\n6.  **Procedura di reclamo e conciliazione (Delibera ART n. 106/2018):**\n    In caso di mancato rispetto dei termini (30 giorni per la risposta al reclamo preliminare) o di risposta insoddisfacente, il passeggero ha diritto ad attivare la procedura di conciliazione paritetica gratuita tramite la piattaforma **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti.\n\n---\n\n### **Passi Pratici da Intraprendere**\n\n1.  **Presentazione Reclamo:**\n    *   Invia immediatamente la richiesta di indennizzo a Trenitalia (tramite modulo online \"Indennizzi e Rimborsi\" sul sito, app, o via PEC/Raccomandata).\n    *   Allega copia del biglietto e, se disponibile, la dichiarazione del capotreno sul ritardo (o fai riferimento ai dati ufficiali di circolazione del treno).\n    *   Specifica chiaramente: *\"Richiedo l'indennizzo del 50% pari a 62,00 € da corrispondersi tramite bonifico bancario alle seguenti coordinate IBAN: [Tuo IBAN]. Diffido dall'offerta di voucher in sostituzione del denaro.\"*\n\n2.  **Attesa e Scadenze:**\n    *   L'operatore ha **30 giorni** di tempo per risponderti al reclamo.\n    *   Una volta accettata la richiesta, hanno **1 mese** di tempo per erogare il pagamento.\n\n3.  **Ricorso a ConciliaWeb (se necessario):**\n    *   Se Trenitalia non risponde entro 30 giorni, risponde negativamente (es. invocando erroneamente il guasto come forza maggiore), o propone solo un voucher che tu non vuoi accettare:\n    *   Accedi al portale **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART).\n    *   Apri una pratica di conciliazione gratuita caricando la documentazione (biglietto, reclamo inviato, eventuale risposta negativa o prova del silenzio).\n    *   La Delibera ART 106/2018 garantisce che questa procedura sia vincolante per l'operatore se accetti l'esito della conciliazione.\n\n**Nota importante:** Non confondere questo diritto con eventuali bonus commerciali volontari. Qui stiamo applicando un diritto europeo inderogabile. Il guasto tecnico non ti priva di alcun euro spettante."
+    },
+    {
+      "category": "delay_120_plus_cash",
+      "prompt": "Ho viaggiato con Italo sulla tratta Padova - Bologna Centrale con un biglietto da 118.66 euro. Il treno ha accumulato 145 minuti di ritardo a causa di un guasto tecnico al locomotore. Qual e l'indennizzo minimo di legge in percentuale e in euro, entro quanti giorni devono pagare, posso scegliere denaro invece del voucher e ho diritto ad assistenza in stazione?",
+      "before": "Se il treno fa oltre due ore di ritardo ti spetta il 50% del biglietto. Compila il modulo online di Italo e attendi la risposta.",
+      "after": "Ecco l'analisi del tuo caso basata rigorosamente sul Regolamento (UE) 2021/782 e sulla Delibera ART n. 106/2018.\n\n### **Esito Sintetico**\n\n*   **Percentuale di indennizzo:** **50%** del prezzo del biglietto.\n    *   *Motivazione:* Il ritardo è di 145 minuti, superiore alla soglia dei 120 minuti prevista dall'Art. 19(1)(b).\n*   **Importo esatto dovuto:** **59,33 euro**.\n    *   *Calcolo:* 118,66 € × 50% = 59,33 €.\n    *   *Verifica soglia minima:* L'importo è superiore a 4,00 €, quindi è pienamente dovuto (Art. 19(8)).\n*   **Modalità di pagamento:** Hai diritto a richiedere il pagamento in **denaro (bonifico bancario)**. Il voucher non è obbligatorio se richiedi espressamente il denaro.\n*   **Termine di pagamento:** L'impresa ferroviaria (Italo) deve effettuare il pagamento entro **30 giorni** dalla ricezione della tua richiesta.\n*   **Assistenza in stazione (Art. 20):** **SÌ**. Dato che il ritardo ha superato i 60 minuti (nel tuo caso 145), hai diritto a pasti e bevande in relazione al tempo di attesa. Se il ritardo avesse comportato un pernottamento o un pernottamento aggiuntivo, avresti avuto diritto anche all'alloggio (fino a 3 notti), ma per un ritardo di 145 minuti (circa 2,5 ore) il diritto si limita a ristorazione.\n*   **Causa del ritardo (Guasto tecnico):** Il guasto tecnico **NON** è considerato forza maggiore. Italo è tenuta a pagare l'indennizzo integrale.\n\n---\n\n### **Base Normativa**\n\n1.  **Calcolo dell'indennizzo (Art. 19(1)(b) Reg. UE 2021/782):**\n    > \"In caso di ritardo all'arrivo... i passeggeri ricevono un'indennizzazione pari al: ... b) 50 % del prezzo del biglietto per un ritardo di 120 minuti o più.\"\n    Il tuo ritardo di 145 minuti rientra pienamente in questa fascia.\n\n2.  **Soglia minima (Art. 19(8) Reg. UE 2021/782):**\n    > \"L'indennizzazione ... non è dovuta se il suo importo è inferiore a 4 EUR.\"\n    Nel tuo caso, 59,33 € > 4,00 €, quindi l'indennizzo spetta.\n\n3.  **Esclusione Forza Maggiore per guasti tecnici (Art. 19(10) Reg. UE 2021/782):**\n    La norma esonera dal pagamento solo in casi di \"circostanze straordinarie che non siano connesse all'esercizio dell'attività ferroviaria\" (es. calamità naturali, terzi sui binari). La giurisprudenza e l'interpretazione dell'ART confermano che i **guasti tecnici al materiale rotabile** sono rischi inerenti all'esercizio dell'attività ferroviaria e pertanto **non esonerano** l'operatore dal pagamento dell'indennizzo.\n\n4.  **Diritto al denaro e tempi (Art. 19(5) e 19(6) Reg. UE 2021/782):**\n    > \"(5) L'indennizzazione è pagata entro un mese dalla presentazione della domanda.\"\n    > \"(6) L'indennizzazione è pagata in denaro... Su richiesta del passeggero, l'indennizzazione può essere pagata sotto forma di buoni...\"\n    Ne consegue che la forma base è il denaro; il voucher è un'opzione solo su tua esplicita richiesta, non un obbligo per te.\n\n5.  **Diritto all'assistenza (Art. 20(1) Reg. UE 2021/782):**\n    > \"In caso di ritardo ... superiore a 60 minuti, l'impresa ferroviaria offre ai passeggeri: a) pasti e bevande...\"\n\n6.  **Procedura di reclamo e conciliazione (Delibera ART n. 106/2018):**\n    Stabilisce che, in caso di mancato riscontro entro 30 giorni o risposta insoddisfacente, il passeggero può attivare gratuitamente la procedura di conciliazione tramite la piattaforma **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti.\n\n---\n\n### **Passi Pratici da Seguire**\n\n1.  **Presentazione Reclamo:**\n    *   Compila il modulo di reclamo sul sito ufficiale di Italo (sezione \"Reclami e Indennizzi\") o invia una PEC/Raccomandata.\n    *   **Documenti da allegare:** Copia del biglietto (o codice PNR), documento d'identità, e prova del ritardo (la dicitura sul biglietto stesso spesso basta, oppure una dichiarazione dell'assistenza in stazione se disponibile).\n    *   **Specificare chiaramente:** \"Richiedo l'indennizzo ex Art. 19 Reg. UE 2021/782 per ritardo di 145 minuti. Richiedo il pagamento in **denaro tramite bonifico bancario** alle seguenti coordinate IBAN: [Inserisci il tuo IBAN]. Non accetto voucher.\"\n\n2.  **Attesa e Scadenza:**\n    *   Italo ha tempo **30 giorni** dal ricevimento della tua richiesta per erogare il bonifico di 59,33 €.\n\n3.  **Ricorso a ConciliaWeb (se necessario):**\n    *   Se Italo non risponde entro 30 giorni, rifiuta il pagamento in denaro proponendo solo voucher, o nega l'indennizzo citando erroneamente il \"guasto tecnico\" come forza maggiore:\n    *   Accedi al portale **ConciliaWeb** dell'ART (autorita.trasporti.it).\n    *   Avvia una procedura di conciliazione gratuita caricando la copia del reclamo inviato e l'eventuale risposta negativa (o constatando il silenzio).\n    *   La partecipazione dell'impresa alla conciliazione è obbligatoria per legge.\n\n**Nota importante:** Non accettare soluzioni che propongano percentuali inferiori (es. 25%) o voucher obbligatori, poiché sarebbero contrarie al Regolamento UE vigente dal 7 giugno 2023."
+    },
+    {
+      "category": "delay_30_59_commercial",
+      "prompt": "Ho viaggiato con Trenitalia Regionale sulla tratta Milano Rogoredo - Reggio Emilia AV con un biglietto da 30.95 euro. Il treno ha accumulato 38 minuti di ritardo a causa di un guasto tecnico al locomotore. Ho diritto a un indennizzo obbligatorio in denaro secondo il regolamento europeo? Oppure esiste solo un eventuale bonus commerciale dell'operatore?",
+      "before": "Per un ritardo di 38 minuti potresti avere un piccolo indennizzo del 25% a seconda del treno, prova a fare reclamo a Trenitalia Regionale.",
+      "after": "- **Esito sintetico**\n  - **Percentuale di indennizzo legale:** 0% (Nessun indennizzo obbligatorio).\n  - **Importo esatto dovuto:** 0,00 euro.\n  - **Diritto a denaro vs voucher:** Non applicabile, in quanto non è maturato alcun diritto all'indennizzo.\n  - **Assistenza (Art. 20):** Non dovuta per un ritardo di 38 minuti, salvo eventuali situazioni di blocco prolungato non segnalato.\n  - **Bonus commerciale:** Sui treni Regionali non è previsto alcun bonus volontario per ritardi inferiori ai 60 minuti (a differenza di quanto avviene su Frecce o Italo).\n\n- **Base normativa**\n  - **Regolamento (UE) 2021/782, Art. 19(1):** L'indennizzo economico obbligatorio scatta esclusivamente per ritardi pari o superiori a 60 minuti (25% per 60-119 minuti; 50% per 120+ minuti). Con un ritardo di 38 minuti, la soglia minima legale non viene raggiunta.\n  - **Regolamento (UE) 2021/782, Art. 19(10):** Il guasto tecnico al locomotore non è considerato \"forza maggiore\" o circostanza straordinaria. Tuttavia, questa distinzione è irrilevante in questo caso, poiché il diritto all'indennizzo non sorge nemmeno per i ritardi inferiori ai 60 minuti.\n  - **Delibera ART n. 106/2018:** Conferma le procedure di conciliazione per controversie su diritti effettivamente esistenti; non essendovi diritto legale all'indennizzo, non vi è materia tutelabile per questo specifico punto.\n\n- **Passi pratici**\n  1. **Reclamo per indennizzo:** Non è necessario presentare una richiesta di indennizzo ex Art. 19, poiché la normativa europea non prevede tutela economica per ritardi tra i 30 e i 59 minuti e l'eventuale reclamo verrebbe respinto.\n  2. **Verifica policy commerciale:** Puoi consultare il sito di Trenitalia per eventuali \"buoni viaggio\" volontari, sebbene per la categoria Regionale tale possibilità sia generalmente esclusa per ritardi sotto i 60 minuti. Ti consiglio comunque di conservare il biglietto e la documentazione del ritardo.\n  3. **ConciliaWeb ART:** Il ricorso gratuito all'Autorità di Regolazione dei Trasporti non è attivabile in questo caso, in quanto lo strumento è utilizzabile solo in caso di mancato pagamento di un indennizzo legalmente dovuto (es. per ritardi ≥ 60 minuti non rimborsati entro 1 mese)."
+    },
+    {
+      "category": "delay_30_59_commercial",
+      "prompt": "Ho viaggiato con Trenitalia Regionale sulla tratta Firenze SMN - Pisa Centrale con un biglietto da 32.13 euro. Il treno ha accumulato 55 minuti di ritardo a causa di un guasto tecnico al locomotore. Ho diritto a un indennizzo obbligatorio in denaro secondo il regolamento europeo? Oppure esiste solo un eventuale bonus commerciale dell'operatore?",
+      "before": "Per un ritardo di 55 minuti potresti avere un piccolo indennizzo del 25% a seconda del treno, prova a fare reclamo a Trenitalia Regionale.",
+      "after": "- **Esito sintetico**\n  - **Indennizzo obbligatorio:** 0% (Nessun indennizzo dovuto per legge).\n  - **Importo esatto:** €0,00.\n  - **Diritto a denaro vs voucher:** Non applicabile, in quanto non matura alcun diritto all'indennizzo economico.\n  - **Assistenza (Art. 20):** Non dovuta per un ritardo di 55 minuti a viaggio concluso (spetta solo in caso di blocco prolungato, interruzione o necessità di pernottamento).\n  - **Bonus commerciale:** Non previsto. Sui treni **Regionali** non esistono bonus volontari per ritardi tra 30 e 59 minuti, a differenza di quanto avviene sui servizi Alta Velocità (Frecce o Italo).\n\n- **Base normativa**\n  - **Regolamento (UE) 2021/782, Art. 19(1):** L'indennizzo obbligatorio in denaro scatta esclusivamente per ritardi pari o superiori a **60 minuti** (25% per 60-119 minuti; 50% per ≥120 minuti). Con 55 minuti di ritardo, la soglia minima legale non viene raggiunta.\n  - **Regolamento (UE) 2021/782, Art. 19(10):** Un guasto tecnico al locomotore non è considerato forza maggiore. Tuttavia, poiché il ritardo è inferiore ai 60 minuti, la causa dell'evento diventa irrilevante ai fini dell'indennizzo economico.\n  - **Delibera ART n. 106/2018:** Regola le procedure di reclamo e conciliazione in caso di controversie tra passeggeri e imprese ferroviarie.\n\n- **Passi pratici**\n  1. **Nessun reclamo per indennizzo:** Non è necessario presentare richiesta di rimborso parziale ai sensi dell'Art. 19, poiché verrebbe respinto per mancanza del presupposto temporale (ritardo < 60 min).\n  2. **Verifica del ritardo:** Se ritieni che il ritardo effettivo fosse di almeno 60 minuti e la certificazione dell'operatore è errata, puoi richiedere i registri di circolazione a Trenitalia per ottenere la rettifica.\n  3. **Ricorso su ConciliaWeb (ART):** Solo nel caso in cui l'operatore certifichi erroneamente un ritardo inferiore a 60 minuti nonostante prove contrarie e non risponda in modo soddisfacente entro 30 giorni, puoi attivare la procedura gratuita su **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (Delibera ART 106/2018)."
+    },
+    {
+      "category": "min_threshold_4eur",
+      "prompt": "Ho viaggiato con Trenord sulla tratta Milano Centrale - Bergamo con un biglietto da 9.69 euro. Il treno ha accumulato 75 minuti di ritardo a causa di un guasto tecnico al locomotore. Quanti euro di indennizzo mi verranno effettivamente pagati in base al Regolamento UE 2021/782?",
+      "before": "Ti spetta il 25% del biglietto, cioe circa 2.42 euro. Puoi richiederlo sul portale reclami di Trenord.",
+      "after": "**Esito sintetico**\n*   **Indennizzo effettivamente dovuto per legge: 0,00 euro.**\n*   **Percentuale applicabile:** 25% (ritardo di 75 minuti, compreso tra 60 e 119 minuti).\n*   **Calcolo teorico:** 9,69 € × 25% = 2,42 €.\n*   **Applicazione soglia:** 2,42 € è inferiore alla soglia minima legale di 4,00 €, pertanto l'indennizzo in denaro viene azzerato. Il voucher non è obbligatorio per via dell'importo nullo.\n*   **Assistenza (Art. 20):** Il guasto tecnico non è forza maggiore, quindi il diritto all'indennizzo nasce, ma viene annullato dalla soglia. Fanno eccezione i diritti di assistenza: se sei rimasto bloccato a bordo o in stazione, hai comunque diritto a pasti, bevande e (se necessario) alloggio.\n\n**Base normativa**\n*   **Art. 19(1)(a) Regolamento (UE) 2021/782:** Stabilisce l'indennizzo del 25% del prezzo del biglietto per ritardi tra 60 e 119 minuti.\n*   **Art. 19(8) Regolamento (UE) 2021/782:** Dispone che se l'indennizzo calcolato è inferiore a 4,00 euro, l'importo dovuto per legge è pari a 0,00 euro.\n*   **Art. 19(10) Regolamento (UE) 2021/782:** Il guasto tecnico al locomotore non rientra tra le circostanze straordinarie (forza maggiore), confermando che la mancata erogazione dell'indennizzo è dovuta esclusivamente al superamento della soglia minima.\n*   **Delibera ART n. 106/2018:** Regola le procedure di reclamo e conciliazione in Italia.\n\n**Passi pratici**\n1.  **Valutazione e segnalazione:** Essendo l'importo sotto la soglia di 4,00 €, un reclamo per ottenere l'indennizzo economico verrebbe legittimamente respinto. È comunque possibile inviare una segnalazione a Trenord per tracciare il disservizio o per richiedere eventuali altre tutele (come l'assistenza Art. 20 se non ti è stata fornita).\n2.  **Termini di pagamento e risposta:** Qualora in futuro maturassi diritti superiori alla soglia, ricorda che hai diritto al pagamento in denaro/bonifico (il voucher non è obbligatorio su tua richiesta) e l'impresa deve rispondere entro 1 mese dalla richiesta (Art. 19(5) e 19(6)).\n3.  **Conciliazione ART:** In caso di mancata o insoddisfacente risposta entro 30 giorni su altre questioni legate al viaggio, puoi attivare gratuitamente la procedura di conciliazione su **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART)."
+    },
+    {
+      "category": "min_threshold_4eur",
+      "prompt": "Ho viaggiato con Trenitalia Regionale sulla tratta Milano Centrale - Roma Termini con un biglietto da 12.13 euro. Il treno ha accumulato 88 minuti di ritardo a causa di un guasto tecnico al locomotore. Quanti euro di indennizzo mi verranno effettivamente pagati in base al Regolamento UE 2021/782?",
+      "before": "Ti spetta il 25% del biglietto, cioe circa 3.03 euro. Puoi richiederlo sul portale reclami di Trenitalia Regionale.",
+      "after": "- **Esito sintetico**\n  - **Indennizzo calcolato:** 3,03 euro (25% di 12,13 euro).\n  - **Indennizzo effettivamente dovuto:** **0,00 euro**.\n  - **Motivazione:** L'importo calcolato è inferiore alla soglia minima di legge di 4,00 euro.\n  - **Assistenza (Art. 20):** Conservi il diritto all'assistenza (pasti e bevande proporzionati all'attesa), valido poiché il ritardo supera i 60 minuti, indipendentemente dall'indennizzo monetario nullo.\n  - **Modalità di pagamento:** Non applicabile per importo nullo. Qualora fosse dovuto, il pagamento avverrebbe in denaro/bonifico su richiesta e non come voucher obbligatorio.\n\n- **Base normativa**\n  - **Regolamento (UE) 2021/782, Art. 19(1)(a):** Prevede un indennizzo del 25% del prezzo del biglietto per ritardi tra 60 e 119 minuti (nel tuo caso, 88 minuti).\n  - **Regolamento (UE) 2021/782, Art. 19(8):** Stabilisce la soglia minima di 4,00 euro. Se l'indennizzo calcolato è inferiore a tale soglia (come 3,03 €), l'importo dovuto per legge è 0,00 euro.\n  - **Regolamento (UE) 2021/782, Art. 19(10):** Il guasto tecnico al locomotore non rientra nelle circostanze straordinarie (forza maggiore) che esentano dal pagamento, ma la soglia minima di 4 euro prevale sul calcolo.\n  - **Delibera ART n. 106/2018:** Regola le procedure di conciliazione gratuita in caso di controversie.\n\n- **Passi pratici**\n  1. **Verifica Assistenza e Documentazione:** Se durante l'attesa non ti sono stati offerti ristori, puoi richiederne il rimborso conservando biglietto, certificazione del ritardo e scontrini delle spese sostenute.\n  2. **Presentazione Reclamo:** Invia un reclamo a Trenitalia per segnalare il disservizio e far valere i diritti di assistenza non goduti. L'impresa deve rispondere entro **1 mese** dalla ricezione.\n  3. **Conciliazione ART:** Se l'impresa non risponde entro 30 giorni o la risposta è insoddisfacente, puoi attivare gratuitamente la procedura di conciliazione sulla piattaforma **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART)."
+    },
+    {
+      "category": "force_majeure_vs_assistance",
+      "prompt": "Ho viaggiato con Trenitalia Intercity sulla tratta Torino Porta Nuova - Napoli Centrale con un biglietto da 102.47 euro. Il treno ha accumulato 107 minuti di ritardo a causa di un'alluvione eccezionale con frana sui binari. L'operatore mi ha detto che essendo causa di forza maggiore non mi spetta nulla, nemmeno pasti o hotel nonostante fossi bloccato in stazione. E vero? Cosa mi spetta per legge?",
+      "before": "In caso di forza maggiore o maltempo eccezionale le ferrovie non pagano indennizzi perche non e colpa loro. Prova comunque a chiedere informazioni in biglietteria.",
+      "after": "- **Esito sintetico**\n  - **Indennizzo per ritardo (Art. 19):** **0,00 €**. \n    *Calcolo teorico:* 107 minuti di ritardo rientrano nella fascia 60-119 minuti (Art. 19(1)(a)), che prevederebbe il 25% del prezzo del biglietto (25% di 102,47 € = 25,62 €). Tuttavia, trattandosi di alluvione e frana (forza maggiore/calamità naturale), l'impresa è esentata dal pagamento dell'indennizzo in denaro ai sensi dell'Art. 19(10).\n  - **Assistenza (Art. 20):** **SPETTANTE**. L'operatore ha torto. La forza maggiore esenta solo dall'indennizzo in denaro, ma non esonera mai dall'obbligo di fornire assistenza (pasti, bevande e, se necessario, alloggio fino a 3 notti) ai passeggeri bloccati in stazione.\n  - **Rimborso/Riprotezione (Art. 18):** **SPETTANTE**. La forza maggiore non esonera da questi diritti. Hai diritto alla riprotezione su un treno successivo o, se hai rinunciato al viaggio a causa del ritardo previsto, al rimborso integrale (100%) del biglietto (non cumulabile con l'indennizzo Art. 19).\n  - **Modalità di pagamento:** Eventuali rimborsi per spese di assistenza anticipate o per il biglietto devono essere erogati entro 1 mese dalla richiesta, preferibilmente in denaro/bonifico su esplicita richiesta (il voucher non è obbligatorio).\n\n- **Base normativa**\n  - **Regolamento (UE) 2021/782, Art. 19(1)(a):** Stabilisce l'indennizzo del 25% per ritardi tra 60 e 119 minuti.\n  - **Regolamento (UE) 2021/782, Art. 19(10):** Prevede l'esonero dall'indennizzo in denaro in caso di circostanze straordinarie (eventi meteo estremi, frane), ma specifica che tale esonero non si applica mai agli obblighi di rimborso/riprotezione e assistenza.\n  - **Regolamento (UE) 2021/782, Art. 20:** Impone l'obbligo di fornire assistenza (pasti, bevande, hotel) in caso di blocco o ritardo, indipendentemente dalla causa.\n  - **Delibera ART n. 106/2018:** Regola le procedure di reclamo e la conciliazione paritetica in Italia.\n\n- **Passi pratici**\n  1. **Reclamo scritto:** Invia immediatamente un reclamo a Trenitalia (tramite sito o PEC) contestando il diniego dell'assistenza (Art. 20). Allega gli scontrini delle spese sostenute autonomamente per pasti o hotel e richiedi il rimborso. Se non hai completato il viaggio, richiedi anche il rimborso integrale del biglietto (Art. 18).\n  2. **Termini di risposta:** L'operatore ha l'obbligo di rispondere entro **1 mese** (30 giorni) dal ricevimento della richiesta.\n  3. **ConciliaWeb ART:** Se Trenitalia non risponde entro 30 giorni o rifiuta ingiustamente la richiesta, attiva la procedura gratuita sul portale **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti, come previsto dalla Delibera ART n. 106/2018."
+    },
+    {
+      "category": "force_majeure_vs_assistance",
+      "prompt": "Ho viaggiato con Trenitalia Frecce sulla tratta Bologna Centrale - Bari Centrale con un biglietto da 122.76 euro. Il treno ha accumulato 86 minuti di ritardo a causa di un evento sismico eccezionale che ha bloccato la tratta. L'operatore mi ha detto che essendo causa di forza maggiore non mi spetta nulla, nemmeno pasti o hotel nonostante fossi bloccato in stazione. E vero? Cosa mi spetta per legge?",
+      "before": "In caso di forza maggiore o maltempo eccezionale le ferrovie non pagano indennizzi perche non e colpa loro. Prova comunque a chiedere informazioni in biglietteria.",
+      "after": "- **Esito sintetico**\n  - **Indennizzo per ritardo (Art. 19):** **0,00 euro**. Sebbene il ritardo di 86 minuti rientri nella fascia 60-119 minuti (che prevederebbe il 25% del prezzo del biglietto, pari a 30,69 €), l'evento sismico costituisce calamità naturale/forza maggiore. Ai sensi dell'Art. 19(10), l'operatore è esentato dal pagamento dell'indennizzo in denaro.\n  - **Assistenza (Pasti, bevande, hotel - Art. 20):** **DOVUTA**. L'operatore ha fornito un'informazione errata. La forza maggiore esenta solo dall'indennizzo in denaro, ma non esonera mai dall'obbligo di assistenza (pasti, bevande e alloggio fino a 3 notti se bloccato).\n  - **Rimborso spese di assistenza:** Se l'operatore non ha fornito direttamente i servizi essenziali durante il blocco, hai diritto al rimborso delle spese ragionevoli sostenute (scontrini di cibo e albergo).\n  - **Rimborso biglietto (Art. 18):** Non spetta il rimborso integrale del 100% poiché hai completato il viaggio. Spetterebbe solo in caso di rinuncia al viaggio per ritardo previsto superiore a 60 minuti.\n\n- **Base normativa**\n  - **Regolamento (UE) 2021/782:**\n    - **Art. 19(1)(a):** Stabilisce l'indennizzo del 25% per ritardi tra 60 e 119 minuti (calcolo teorico: 122,76 € × 25% = 30,69 €).\n    - **Art. 19(10):** Prevede l'esonero dall'indennizzo in denaro solo in caso di circostanze straordinarie (es. eventi sismici) non imputabili all'impresa.\n    - **Art. 20:** Obbliga l'impresa a fornire assistenza gratuita indipendentemente dalla causa del ritardo. La forza maggiore non costituisce deroga a questo obbligo.\n    - **Art. 19(5) e 19(6):** Il pagamento di eventuali rimborsi deve avvenire entro 1 mese dalla richiesta; su richiesta del passeggero, il pagamento deve avvenire in denaro/bonifico (il voucher non è obbligatorio).\n  - **Delibera ART n. 106/2018:** Regola le procedure di reclamo e la conciliazione paritetica in Italia.\n\n- **Passi pratici**\n  1. **Raccogli le prove:** Conserva il biglietto, la certificazione del ritardo (che cita la causa sismica) e tutte le ricevute delle spese vive sostenute per pasti o alloggio durante il blocco in stazione.\n  2. **Invia un reclamo formale a Trenitalia:** Contesta specificamente il diniego dell'assistenza (Art. 20), specificando che la forza maggiore non esonera da tale obbligo. Allega la documentazione delle spese anticipate e richiedi il rimborso in denaro/bonifico.\n  3. **Attendi la risposta:** L'operatore ha 30 giorni (1 mese) di tempo per rispondere ed effettuare il pagamento (Art. 19(5)).\n  4. **Ricorso a ConciliaWeb ART:** In caso di mancata risposta, risposta insoddisfacente o offerta di soli voucher non accettati entro 30 giorni, attiva gratuitamente la procedura di conciliazione sul portale **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART), come previsto dalla Delibera 106/2018."
+    },
+    {
+      "category": "railway_staff_strike",
+      "prompt": "Ho viaggiato con Trenitalia Frecce sulla tratta Genova Piazza Principe - Milano Centrale con un biglietto da 35.37 euro. Il treno ha accumulato 75 minuti di ritardo a causa di uno sciopero del personale della stessa impresa ferroviaria. L'assistenza clienti sostiene che lo sciopero del loro personale sia forza maggiore e nega l'indennizzo in denaro. Hanno ragione? Quanto mi spetta e posso pretendere denaro invece del voucher?",
+      "before": "Gli scioperi spesso rientrano nelle cause eccezionali, quindi potrebbe essere difficile ottenere l'indennizzo. Verifica sul sito di Trenitalia Frecce se il tuo treno era garantito.",
+      "after": "**Esito sintetico**\n- **Percentuale e importo dovuto:** 25% del prezzo del biglietto, pari a **8,84 euro** (calcolato su 35,37 euro).\n- **Motivazione del rifiuto:** **Infondata.** Lo sciopero del personale della stessa impresa ferroviaria non costituisce forza maggiore.\n- **Diritto a denaro vs voucher:** Hai il pieno diritto di pretendere il pagamento in **denaro (bonifico)**; il voucher non è obbligatorio se richiedi il contante.\n- **Assistenza (Art. 20):** In caso di attesa prolungata, avevi diritto ad assistenza (pasti, bevande e, se bloccato, hotel fino a 3 notti), indipendentemente dalla causa del ritardo.\n\n**Base normativa**\n- **Art. 19(1)(a) del Regolamento (UE) 2021/782:** Stabilisce l'indennizzo minimo del 25% del prezzo del biglietto per i ritardi compresi tra 60 e 119 minuti.\n- **Art. 19(10) del Regolamento (UE) 2021/782:** Prevede le esenzioni per circostanze straordinarie (forza maggiore), ma lo sciopero del personale della stessa impresa ferroviaria **non è mai considerato forza maggiore**. L'operatore non può invocare questa causa per negare l'indennizzo in denaro.\n- **Art. 19(8) del Regolamento (UE) 2021/782:** Conferma la soglia minima di 4,00 euro. Poiché l'importo calcolato (8,84 euro) supera questa soglia, l'indennizzo è dovuto integralmente.\n- **Art. 19(6) del Regolamento (UE) 2021/782:** Sancisce il diritto del passeggero di scegliere la modalità di pagamento; l'impresa deve effettuare il pagamento in denaro/bonifico su richiesta e non può imporre il voucher.\n- **Delibera ART n. 106/2018:** Regola la procedura di reclamo e l'accesso al sistema di conciliazione paritetica per la risoluzione delle controversie.\n\n**Passi pratici**\n1. **Invio reclamo formale:** Invia immediatamente un reclamo scritto a Trenitalia (via PEC, raccomandata o modulo online) allegando copia del biglietto e la prova del ritardo. Contesta esplicitamente il rifiuto citando l'**Art. 19(10)** sul personale interno e richiedendo il pagamento in **denaro/bonifico**.\n2. **Tempi di pagamento:** L'impresa ha l'obbligo di rispondere e procedere al pagamento entro **1 mese** dalla ricezione della richiesta (**Art. 19(5)**).\n3. **Ricorso ConciliaWeb ART:** Se Trenitalia non risponde entro 30 giorni, conferma il rifiuto o impone il voucher, puoi attivare gratuitamente la procedura di conciliazione sul portale **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART), come previsto dalla Delibera n. 106/2018."
+    },
+    {
+      "category": "railway_staff_strike",
+      "prompt": "Ho viaggiato con Italo sulla tratta Padova - Bologna Centrale con un biglietto da 26.95 euro. Il treno ha accumulato 191 minuti di ritardo a causa di uno sciopero del personale della stessa impresa ferroviaria. L'assistenza clienti sostiene che lo sciopero del loro personale sia forza maggiore e nega l'indennizzo in denaro. Hanno ragione? Quanto mi spetta e posso pretendere denaro invece del voucher?",
+      "before": "Gli scioperi spesso rientrano nelle cause eccezionali, quindi potrebbe essere difficile ottenere l'indennizzo. Verifica sul sito di Italo se il tuo treno era garantito.",
+      "after": "- **Esito sintetico**\n  - **Posizione del vettore:** **Errata**. Lo sciopero del personale della stessa impresa ferroviaria non costituisce forza maggiore.\n  - **Indennizzo dovuto:** **50%** del prezzo del biglietto per il ritardo di 191 minuti (superiore a 120 min).\n  - **Importo esatto:** **13,48 euro** (calcolato su 26,95 €). L'importo è superiore alla soglia minima di 4,00 €, quindi è integralmente dovuto.\n  - **Modalità di pagamento:** Hai pieno diritto a pretendere il pagamento in **denaro/bonifico bancario**. Il voucher non è obbligatorio se richiedi espressamente il denaro.\n  - **Assistenza (Art. 20):** Avendo subito un ritardo consistente, avevi diritto all'assistenza (pasti e bevande proporzionati all'attesa). \n\n- **Base normativa**\n  - **Regolamento (UE) 2021/782, Art. 19(1)(b):** Prevede un indennizzo del 50% del prezzo del biglietto per ritardi pari o superiori a 120 minuti.\n  - **Regolamento (UE) 2021/782, Art. 19(10):** Stabilisce che lo sciopero del personale della stessa impresa ferroviaria **non è mai considerato forza maggiore**. L'impresa non può esentarsi dal pagamento dell'indennizzo in denaro per questa causa.\n  - **Regolamento (UE) 2021/782, Art. 19(8):** Conferma il diritto all'indennizzo poiché l'importo calcolato (13,48 €) supera la soglia minima di 4,00 €.\n  - **Regolamento (UE) 2021/782, Art. 19(6):** Il passeggero ha diritto al pagamento in denaro su richiesta; l'offerta di un voucher non può essere imposta.\n  - **Regolamento (UE) 2021/782, Art. 19(5):** L'impresa ha l'obbligo di effettuare il pagamento entro un mese dalla presentazione della richiesta.\n  - **Delibera ART n. 106/2018:** Regola la procedura di conciliazione gratuita in caso di mancato accordo o risposta insoddisfacente.\n\n- **Passi pratici**\n  1. **Invio Reclamo Formale:** Invia immediatamente un reclamo scritto a Italo (via PEC, raccomandata o modulo ufficiale). Allega copia del biglietto e la certificazione del ritardo. \n  2. **Richiesta Esplicita:** Nel reclamo, cita l'**Art. 19(10) del Reg. UE 2021/782** per contestare l'eccezione di forza maggiore. Specifica chiaramente: *\"Richiedo l'indennizzo del 50% pari a 13,48 euro tramite bonifico bancario alle seguenti coordinate [IBAN], ai sensi dell'Art. 19(6), respingendo l'offerta di voucher.\"*\n  3. **Termini di risposta:** L'impresa ha 30 giorni di tempo per corrisponderti l'importo o fornire una risposta.\n  4. **Ricorso a ConciliaWeb:** Se non rispondono entro 30 giorni, negano ancora l'indennizzo citando lo sciopero, o offrono solo il voucher contro la tua volontà, accedi gratuitamente alla piattaforma **ConciliaWeb dell'Autorità di Regolazione dei Trasporti (ART)** per avviare la procedura di conciliazione."
+    },
+    {
+      "category": "missed_connection_tickets",
+      "prompt": "Ho viaggiato con Trenitalia Frecce sulla tratta Milano Rogoredo - Reggio Emilia AV con un biglietto da 89.26 euro. Il treno ha accumulato 141 minuti di ritardo a causa di un guasto tecnico al locomotore. Avevo un unico biglietto cumulativo (through-ticket) emesso in un solo contratto e ho perso la coincidenza, arrivando a destinazione finale con questo ritardo complessivo.",
+      "before": "Se perdi la coincidenza vai al banco assistenza in stazione per farti riproteggere sul treno successivo. Per il rimborso dipende dal tipo di biglietto che hai comprato.",
+      "after": "- **Esito sintetico**\n  - **Percentuale di indennizzo:** 50% (ritardo di 141 minuti, superiore ai 120 minuti).\n  - **Importo esatto dovuto:** **44,63 euro** (calcolato su un biglietto di 89,26 euro).\n  - **Soglia minima:** Superata (l'importo è ampiamente superiore ai 4,00 euro, quindi l'indennizzo è dovuto integralmente).\n  - **Modalità di pagamento:** Hai diritto al pagamento in denaro tramite bonifico su esplicita richiesta; il voucher non è obbligatorio.\n  - **Causa del ritardo:** Il guasto tecnico al locomotore non rientra tra le circostanze di forza maggiore, quindi l'indennizzo è pienamente esigibile.\n  - **Biglietto cumulativo:** Essendo un *through-ticket*, il ritardo è calcolato sulla destinazione finale e tutela la coincidenza persa.\n  - **Assistenza (Art. 20):** Durante l'attesa avevi diritto a pasti e bevande; in caso di pernottamento forzato, diritto all'hotel (fino a 3 notti). Se non ti è stata fornita assistenza, puoi richiederne il rimborso con le relative riceviste.\n\n- **Base normativa**\n  - **Regolamento (UE) 2021/782, Art. 19(1)(b):** Prevede un indennizzo del 50% del prezzo del biglietto per ritardi pari o superiori a 120 minuti.\n  - **Regolamento (UE) 2021/782, Art. 19(8):** Stabilisce la soglia minima di 4,00 euro al di sotto della quale non è dovuto alcun indennizzo.\n  - **Regolamento (UE) 2021/782, Art. 19(10):** Elenca tassativamente le circostanze straordinarie (meteo estremo, calamità naturali, persone non autorizzate sui binari) che esonerano dall'indennizzo; il guasto tecnico non è incluso.\n  - **Regolamento (UE) 2021/782, Art. 12:** Garantisce la tutela sull'intero percorso in caso di biglietto cumulativo, includendo la riprotezione e l'indennizzo sul ritardo finale.\n  - **Regolamento (UE) 2021/782, Art. 20:** Prevede l'obbligo di assistenza (pasti, bevande e hotel) in caso di ritardi significativi o blocchi.\n  - **Regolamento (UE) 2021/782, Art. 19(5) e 19(6):** Impongono il pagamento entro 1 mese dalla richiesta e garantiscono il diritto al pagamento in denaro su richiesta del passeggero.\n  - **Delibera ART n. 106/2018:** Regola la procedura di conciliazione gratuita in caso di mancato accordo.\n\n- **Passi pratici**\n  1. **Presentazione del reclamo:** Invia subito una richiesta formale a Trenitalia (tramite sito web, app o PEC), allegando il biglietto cumulativo e la documentazione del ritardo (es. certificazione del capotreno o dati dell'app).\n  2. **Scelta del pagamento:** Specifica chiaramente nella richiesta di voler ricevere i 44,63 euro tramite bonifico bancario e non voucher, citando l'Art. 19(6).\n  3. **Termini di risposta:** L'impresa ferroviaria ha 1 mese di tempo dalla ricezione della richiesta per pagarti.\n  4. **Ricorso in ConciliaWeb:** Se non ricevi risposta entro 30 giorni, o se l'offerta è insoddisfacente, attiva gratuitamente la procedura di conciliazione sul portale ConciliaWeb dell'Autorità di Regolazione dei Trasporti (ART)."
+    },
+    {
+      "category": "missed_connection_tickets",
+      "prompt": "Ho viaggiato con Trenitalia Intercity sulla tratta Firenze SMN - Pisa Centrale con un biglietto da 104.75 euro. Il treno ha accumulato 119 minuti di ritardo a causa di un guasto tecnico al locomotore. Avevo un unico biglietto cumulativo (through-ticket) emesso in un solo contratto e ho perso la coincidenza, arrivando a destinazione finale con questo ritardo complessivo.",
+      "before": "Se perdi la coincidenza vai al banco assistenza in stazione per farti riproteggere sul treno successivo. Per il rimborso dipende dal tipo di biglietto che hai comprato.",
+      "after": "- **Esito sintetico**\n  - **Percentuale di indennizzo:** 25% (ritardo compreso tra 60 e 119 minuti).\n  - **Importo esatto dovuto:** **26,19 euro** (calcolato su 104,75 €).\n  - **Modalità di pagamento:** Diritto al pagamento in denaro o bonifico su tua esplicita richiesta; il voucher non è obbligatorio per legge (Art. 19(6)).\n  - **Assistenza (Art. 20):** Diritto a pasti e bevande proporzionati al tempo di attesa. Se il ritardo ha imposto un soggiorno notturno, hai diritto al rimborso dell'hotel (fino a 3 notti).\n  - **Causa del ritardo:** Il guasto tecnico al locomotore è un rischio operativo e **non** è considerato forza maggiore; l'indennizzo è dovuto integralmente.\n\n- **Base normativa**\n  - **Art. 19(1)(a) Regolamento (UE) 2021/782:** Stabilisce l'indennizzo del 25% del prezzo del biglietto per ritardi all'arrivo tra 60 e 119 minuti.\n  - **Art. 19(8) Regolamento (UE) 2021/782:** Conferma il diritto all'indennizzo poiché l'importo calcolato (26,19 €) supera la soglia minima di 4,00 euro.\n  - **Art. 19(10) Regolamento (UE) 2021/782:** L'impresa è esonerata dall'indennizzo solo in caso di circostanze straordinarie (meteo estremo, calamità, persone sui binari); il guasto tecnico non rientra in questi casi.\n  - **Art. 12 Regolamento (UE) 2021/782:** Essendo in possesso di un unico biglietto cumulativo (through-ticket), l'indennizzo è calcolato sul prezzo totale pagato e sul ritardo registrato alla destinazione finale, includendo la coincidenza persa.\n  - **Art. 19(5) e 19(6) Regolamento (UE) 2021/782:** Impongono il pagamento entro 1 mese dalla richiesta e garantiscono la possibilità di ricevere l'importo in denaro.\n  - **Delibera ART n. 106/2018:** Istituisce il servizio ConciliaWeb per la risoluzione gratuita delle controversie.\n\n- **Passi pratici**\n  1. **Invio Reclamo:** Presenta immediatamente il reclamo a Trenitalia (tramite sito web, app o modulo cartaceo), allegando copia del biglietto e prova del ritardo (es. certificazione del capotreno o timbro in stazione).\n  2. **Richiesta Pagamento:** Specifica nel reclamo di voler ricevere l'indennizzo di **26,19 euro** tramite **bonifico bancario**, esercitando il diritto ex Art. 19(6) per evitare voucher non desiderati.\n  3. **Scadenza Pagamento:** L'operatore ha l'obbligo di provvedere al pagamento entro **1 mese** dalla ricezione della tua richiesta.\n  4. **Ricorso ART:** Se Trenitalia non risponde, rifiuta l'indennizzo o offre solo voucher entro 30 giorni, puoi attivare gratuitamente la procedura di conciliazione sul portale **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART)."
+    },
+    {
+      "category": "refund_vs_compensation",
+      "prompt": "Ho viaggiato con Italo sulla tratta Milano Centrale - Bergamo con un biglietto da 66.50 euro. Il treno ha accumulato 137 minuti di ritardo a causa di un guasto tecnico al locomotore. Prima di partire, visto che il ritardo previsto superava i 60 minuti, ho deciso di rinunciare al viaggio e non salire sul treno. Posso chiedere sia il rimborso integrale del biglietto sia l'indennizzo per ritardo?",
+      "before": "Se rinunci al viaggio per ritardo puoi chiedere il rimborso del biglietto e segnalare il disservizio per avere anche un indennizzo.",
+      "after": "- **Esito sintetico**\n  - **Rimborso biglietto:** Hai diritto al **rimborso integrale (100%)** del prezzo del biglietto, pari a **66,50 euro**.\n  - **Indennizzo per ritardo:** **0,00 euro**. Sebbene il ritardo di 137 minuti comporti teoricamente un indennizzo del 50%, questo **non è cumulabile** con il rimborso integrale per la rinuncia al viaggio sulla stessa tratta non percorsa.\n  - **Assistenza (Art. 20):** Non dovuta (pasti/hotel), poiché non sei salito a bordo e non ti sei trovato nella condizione di attesa o blocco gestita dal vettore.\n  - **Modalità di pagamento:** Hai diritto a ricevere il rimborso in **denaro/bonifico** su esplicita richiesta; il voucher non è obbligatorio.\n\n- **Base normativa**\n  - **Regolamento (UE) 2021/782, Art. 18(1)(a):** In caso di ritardo previsto alla partenza pari o superiore a 60 minuti, il passeggero ha diritto di rinunciare al viaggio e di ricevere il rimborso integrale del biglietto.\n  - **Principio di non cumulabilità (Art. 19):** L'indennizzo per ritardo (25% o 50%) spetta solo se il viaggio viene effettuato e si arriva a destinazione in ritardo. La rinuncia al viaggio per ritardo previsto ≥ 60 minuti dà diritto al rimborso integrale (100%), che non è cumulabile con l'indennizzo ex Art. 19 per la stessa tratta non percorsa.\n  - **Regolamento (UE) 2021/782, Art. 19(10):** Il guasto tecnico al locomotore **non costituisce forza maggiore** (che si applica solo a eventi meteo estremi, calamità naturali o persone non autorizzate). Pertanto, l'operatore non è esentato dagli obblighi di rimborso.\n  - **Regolamento (UE) 2021/782, Art. 19(5) e 19(6):** L'impresa deve effettuare il pagamento entro 1 mese dalla richiesta; il passeggero ha diritto al pagamento in denaro su richiesta.\n  - **Delibera ART n. 106/2018:** Disciplina la procedura di reclamo e il ricorso a ConciliaWeb in caso di mancata o insoddisfacente risposta.\n\n- **Passi pratici**\n  1. **Invia reclamo:** Presenta immediatamente richiesta di rimborso integrale (66,50 euro) all'ufficio reclami di Italo (via web, app o PEC), allegando il biglietto e specificando la rinuncia al viaggio per ritardo previsto ≥ 60 minuti. Cita esplicitamente il Regolamento (UE) 2021/782 e richidi il bonifico.\n  2. **Tempi di pagamento:** L'impresa ha l'obbligo di effettuare il pagamento entro **1 mese** dalla ricezione della richiesta (Art. 19(5)).\n  3. **Ricorso a ConciliaWeb:** Se Italo non risponde entro 30 giorni, rifiuta il rimborso o offre solo voucher non richiesti, puoi attivare gratuitamente la conciliazione sul portale **ConciliaWeb dell'Autorità di Regolazione dei Trasporti (ART)**, come previsto dalla Delibera ART n. 106/2018."
+    },
+    {
+      "category": "refund_vs_compensation",
+      "prompt": "Ho viaggiato con Trenitalia Frecce sulla tratta Milano Centrale - Roma Termini con un biglietto da 30.84 euro. Il treno ha accumulato 145 minuti di ritardo a causa di un guasto tecnico al locomotore. Prima di partire, visto che il ritardo previsto superava i 60 minuti, ho deciso di rinunciare al viaggio e non salire sul treno. Posso chiedere sia il rimborso integrale del biglietto sia l'indennizzo per ritardo?",
+      "before": "Se rinunci al viaggio per ritardo puoi chiedere il rimborso del biglietto e segnalare il disservizio per avere anche un indennizzo.",
+      "after": "- **Esito sintetico**\n  - **Rimborso biglietto:** **Sì, 100%** dell'importo pagato. Importo esatto: **30,84 euro**.\n  - **Indennizzo per ritardo (Art. 19):** **No, 0,00 euro**. L'indennizzo non è cumulabile con il rimborso integrale per la rinuncia al viaggio.\n  - **Diritto a denaro vs voucher:** Hai diritto al rimborso in denaro (bonifico o storno sul metodo di pagamento originale); il voucher non è obbligatorio.\n  - **Assistenza (Art. 20):** Non applicabile, in quanto hai esercitato il diritto di recesso prima della partenza e non sei rimasto bloccato in viaggio.\n\n- **Base normativa**\n  - **Rinuncia al viaggio (Art. 18(1)(a) Regolamento UE 2021/782):** In caso di ritardo previsto alla partenza pari o superiore a 60 minuti, il passeggero ha diritto di rinunciare al viaggio e ottenere il rimborso integrale del biglietto.\n  - **Non cumulabilità:** L'opzione di rimborso integrale per la rinuncia al viaggio (Art. 18) sostituisce l'indennizzo per ritardo (Art. 19) per la stessa tratta non percorsa. Non è possibile percepire entrambe le somme per lo stesso evento.\n  - **Causa del ritardo:** Il guasto tecnico al locomotore **non** costituisce forza maggiore o circostanza straordinaria (Art. 19(10)), quindi se avessi viaggiato avresti avuto diritto all'indennizzo. Tuttavia, avendo scelto il rimborso, prevale l'Art. 18.\n  - **Tempi e modalità (Art. 19(5) e 19(6) Regolamento UE 2021/782):** Il pagamento deve avvenire entro 1 mese dalla richiesta. Su tua esplicita richiesta, il pagamento deve essere effettuato in denaro/bonifico e non tramite voucher.\n\n- **Passi pratici**\n  1. **Presentazione reclamo:** Invia immediatamente una richiesta formale a Trenitalia (tramite sito web, app o modulo cartaceo), allegando il biglietto e specificando che richiedi il rimborso integrale ex Art. 18(1)(a) per ritardo previsto >= 60 minuti. Consigliamo di conservare copia della comunicazione di ritardo o gli avvisi in stazione.\n  2. **Scelta del pagamento:** Indica chiaramente nel reclamo che desideri il rimborso in denaro o tramite il metodo di pagamento originale, rifiutando eventuali voucher.\n  3. **Tempi di risposta:** L'impresa ferroviaria ha l'obbligo di rispondere ed erogare il rimborso entro **1 mese** dalla ricezione della richiesta.\n  4. **Ricorso a ConciliaWeb:** In caso di mancata risposta entro 30 giorni o risposta insoddisfacente (es. offrono solo voucher o negano il rimborso), puoi attivare gratuitamente la procedura di conciliazione tramite la piattaforma **ConciliaWeb** dell'Autorità di Regolazione dei Trasporti (ART), come previsto dalla **Delibera ART n. 106/2018**."
+    }
+  ]
+}
