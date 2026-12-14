@@ -46,10 +46,8 @@ def main() -> None:
             dataset_id=sft_id,
             model="Qwen/Qwen3.5-4B",
             training_method="instruction",
-            data_format="instruction",
-            column_mapping={"prompt": "prompt", "completion": "completion"},
             max_iterations=2,
-            idempotency_key="railrights-it-sft-1063-qwen35-4b-v1",
+            idempotency_key="railrights-it-sft-1063-qwen35-4b-v2",
         )
         run_dict = run.model_dump() if hasattr(run, "model_dump") else str(run)
         state["autoscientist_run_id"] = getattr(run, "id", None) or getattr(run, "experiment_id", None)
