@@ -23,6 +23,7 @@
 | **80 Held-Out Benchmark: Exact Euro Payout (`±€0.05`)** | 65.0% (52/80) | **100.0% (80/80)** | **+35.0 pp** (vs. 91.25% zero-shot) |
 | **80 Held-Out Benchmark: Statutory Article Cited** | 1.25% (1/80) | **98.75% (79/80)** | **+97.5 pp** (vs. 10.0% zero-shot) |
 | **80 Held-Out Benchmark: Strict 5/5 Exact Match (`all_pass`)** | 1.25% (1/80) | **83.75% (67/80)** | **+82.5 pp (67× lift)** (vs. 8.75% zero-shot) |
+| **Adaption AutoScientist SFT (`Qwen/Qwen3.5-4B`)** (`945fc98f-...`) | 47.47% (Iter 1) | **95.96% win rate** (Iter 2) | **+48.49 pp** (+25.96 pp above 70% target) |
 
 *Key insight:* Naive crowdsourced/web FAQ seed data (`before_seed_rag`) actually **degraded** the base model (`gemma-4-26b-a4b-it`) from `91.25%` to `65.0%` on exact euro payout accuracy and from `8.75%` to `1.25%` on strict 5/5 exact match. Running the seed through **Adaption Adaptive Data** (`hallucination_mitigation=True` + statutory blueprint) and **Adaption Invent a Dataset** eliminated every payout hallucination (**80/80 = 100.0% exact euro accuracy**) and drove strict 5/5 accuracy to **83.75%**.
 
@@ -53,7 +54,7 @@ Every step of the dataset transformation and evaluation was executed via the **A
 | **2. Adaptive Data** | `client.datasets.adapt` (`blueprint` + `hallucination_mitigation=True` + `deduplication=True`) | `00a73ee6-46b0-4a9a-909d-51e05c466e99` | 120 | **Grade D (5.0) → Grade B (8.9)**, +78% overall, +390% completion quality (2 credits) |
 | **3. Invent a Dataset** | `client.datasets.invent` (`domains=["legal","transportation"]`, `subdomains=["legal.consumer_law","transportation.rail"]`) | `cefbbae9-0799-4047-82e0-ac6b9ea86314` | 150 | Grade **B (7.9)**, Italian edge cases: PRM, EuroCity, commuter passes (15 credits) |
 | **4. Hosted Eval** | `client.responses.create` (`gemma-4-26b-a4b-it`, `temp=0.0`) | 240 hosted inference calls | 80 × 3 | Strict 5/5: **1.25% → 83.75%**; Exact €: **65.0% → 100.0%** |
-| **5. SFT Dataset (AutoScientist)** | `client.datasets.upload_file` (`railrights_it_sft_1063_verified_v1`) | `379c4076-de27-41d8-bbd3-1ac1b8de4df5` | 1,063 | Verified Italian SFT set ready for AutoScientist `Qwen/Qwen3.5-4B` |
+| **5. AutoScientist SFT** | `client.autoscientist.create` (`Qwen/Qwen3.5-4B`, `training_method="instruction"`, 1,063 rows `379c4076-de27-41d8-bbd3-1ac1b8de4df5`) | `945fc98f-f2b8-414e-a0a6-8131cd4077b7` | 1,063 | **Succeeded: 95.96% win rate** (Iter 1: 47.47% → Iter 2: 95.96%; checkpoint ready) |
 
 *Audit trail:* Full Adaption API responses, run IDs, and evaluation payloads are stored in [`data/adaption_run_state.json`](data/adaption_run_state.json).
 
@@ -74,6 +75,14 @@ Evaluated on `gemma-4-26b-a4b-it` (`temperature=0.0`) via Adaption Responses API
 | `min_threshold_4eur` | 0.0% | 0.0% / 30.0% | **80.0%** / **100.0%** |
 | `refund_vs_compensation` | 0.0% | 0.0% / 100.0% | **0.0%\*** / **100.0%** |
 | **Overall (80 scenarios)** | **8.75%** | **1.25%** / **65.0%** | **83.75%** / **100.0%** |
+
+### 4.5 AutoScientist SFT Model Training Results (`Qwen/Qwen3.5-4B`)
+
+In addition to dataset-level and hosted-RAG evaluation, we trained an open-weight **4B parameter model** (`Qwen/Qwen3.5-4B`) end-to-end on our 1,063-row verified Italian dataset (`379c4076-de27-41d8-bbd3-1ac1b8de4df5`) using **Adaption AutoScientist** (`instruction` SFT):
+
+- **AutoScientist Run ID:** `945fc98f-f2b8-414e-a0a6-8131cd4077b7` (`status: succeeded`, `download_available: true`, completed `2026-12-14 01:44 UTC`)
+- **Win-Rate Progression:** Iteration 1 **`47.47%`** → Iteration 2 **`95.96%`** (target `70.0%`, exceeded by **+25.96 pp**)
+- **Winning Hyperparameters:** LoRA (`r=64`, `alpha=128`, `dropout=0.05`, all attention + MLP projections `q/k/v/o/gate/up/down_proj`), `learning_rate=2e-4`, `cosine` scheduler (`warmup_ratio=0.08`, `weight_decay=0.01`), `3 epochs`, `train_on_inputs=false`.
 
 ---
 
